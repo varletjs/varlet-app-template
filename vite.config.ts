@@ -7,7 +7,6 @@ import { clean, defineConfig, fmt, hook, lint, staged } from 'rattail/vite-plus'
 import unoCSS from 'unocss/vite'
 import autoImport from 'unplugin-auto-import/vite'
 import components from 'unplugin-vue-components/vite'
-import layouts from 'vite-plugin-vue-layouts'
 import type { EditableTreeNode } from 'vue-router/unplugin'
 import vueRouter from 'vue-router/vite'
 
@@ -86,6 +85,23 @@ export default defineConfig({
   },
 
   plugins: [
+    vueRouter({
+      watch: false,
+      caseSensitive: false,
+      trailingSlash: 'ignore',
+      routesFolder: [
+        {
+          src: 'src/pages',
+        },
+        {
+          src: 'src/stacks',
+          path: '(default)/stacks/',
+        },
+      ],
+      exclude: ['**/components/**', '**/composables/**', '**/lib/**'],
+      extendRoute,
+    }),
+
     vue({
       template: {
         transformAssetUrls: {
@@ -111,26 +127,15 @@ export default defineConfig({
     }),
 
     autoImport({
-      imports: ['vue', 'vue-router', 'pinia', 'vue-i18n'],
+      imports: [
+        'vue',
+        'pinia',
+        'vue-i18n',
+        { 'vue-router': ['useRoute', 'useRouter', 'onBeforeRouteLeave', 'onBeforeRouteUpdate'] },
+        { 'vue-router/experimental': ['useLink'] },
+      ],
       dirs: ['./src/composables', './src/stores'],
       resolvers: [VarletImportResolver({ autoImport: true })],
-    }),
-
-    layouts(),
-
-    vueRouter({
-      watch: false,
-      routesFolder: [
-        {
-          src: 'src/pages',
-        },
-        {
-          src: 'src/stacks',
-          path: 'stacks/',
-        },
-      ],
-      exclude: ['**/components/**', '**/composables/**', '**/lib/**'],
-      extendRoute,
     }),
   ],
 })

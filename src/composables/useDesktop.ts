@@ -8,7 +8,7 @@ export function setupDesktopInMobile() {
 }
 
 export function useDesktop() {
-  const iframeRef = ref<HTMLIFrameElement>()
+  const iframeRef = useTemplateRef<HTMLIFrameElement>('iframeRef')
   const { isDark, updateTheme } = useDark()
 
   if (inMobile() && window.location.pathname === '/desktop.html') {
