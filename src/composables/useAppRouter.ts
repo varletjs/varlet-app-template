@@ -2,7 +2,7 @@ export function useAppRouter() {
   const route = useRoute()
   const router = useRouter()
 
-  function pushStack(path: string, query: Record<string, any> = {}) {
+  function pushStack(path: string, query: Record<string, string[]> = {}) {
     const startsWithSlash = path.startsWith('/')
     const currentPathEndsWithSlash = route.path.endsWith('/')
 

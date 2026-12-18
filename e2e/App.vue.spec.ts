@@ -1,8 +1,14 @@
 it('test basic navigation for mobile', () => {
   cy.visit('/')
   cy.title().should('eq', 'Varlet App Template')
-  cy.url().should('eq', 'http://localhost:10086/#/layout/home')
+  cy.hash().should('eq', '#/home')
 
   cy.get('.var-card').first().click()
-  cy.url().should('eq', 'http://localhost:10086/#/layout/home/detail')
+  cy.hash().should('eq', '#/home/detail')
+
+  cy.go('back')
+  cy.hash().should('eq', '#/home')
+
+  cy.get('.var-bottom-navigation-item').eq(1).click()
+  cy.hash().should('eq', '#/topic')
 })

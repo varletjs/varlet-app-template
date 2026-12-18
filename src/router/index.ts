@@ -1,23 +1,25 @@
-import { setupLayouts } from 'virtual:generated-layouts'
-// eslint-disable-next-line import-x/no-duplicates
-import { createRouter, createWebHashHistory, Router } from 'vue-router'
-// eslint-disable-next-line import-x/no-duplicates
-import { routes } from 'vue-router/auto-routes'
+import { createWebHashHistory } from 'vue-router'
+import { handleHotUpdate, resolver } from 'vue-router/auto-resolver'
+import { experimental_createRouter } from 'vue-router/experimental'
 import { setupDesktopChannel } from './desktopChannel'
 
-const router: Router = createRouter({
+const router = experimental_createRouter({
   history: createWebHashHistory(),
-  routes: [
-    {
-      path: '/',
-      redirect: '/home',
-    },
-    ...setupLayouts(routes),
-  ],
+  resolver,
 })
+
+if (import.meta.hot) {
+  handleHotUpdate(router)
+}
 
 router.isReady().then(() => {
   setupDesktopChannel(router)
 })
 
 export default router
+
+declare module 'vue-router' {
+  interface TypesConfig {
+    Router: typeof router
+  }
+}
