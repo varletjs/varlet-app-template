@@ -15,7 +15,7 @@
     "noUnusedLocals": true,
     "strictNullChecks": true,
     "rootDir": ".",
-    "types": ["vue-router/auto-routes", "vite-plus/client"],
+    "types": ["vite-plus/client"],
     "paths": {
       "@/*": ["./src/*"]
     }
