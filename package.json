@@ -32,7 +32,7 @@
     "shiki": "^1.22.0",
     "vue": "^3.5.47",
     "vue-i18n": "^11.1.1",
-    "vue-router": "^5.7.3",
+    "vue-router": "^5.7.5",
     "zod": "^3.23.8"
   },
   "devDependencies": {
