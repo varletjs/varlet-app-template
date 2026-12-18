@@ -75,7 +75,9 @@ export default defineConfig({
     ignores: ['typed-router.d.ts'],
   }),
 
-  fmt: fmt(),
+  fmt: fmt({
+    ignores: ['typed-router.d.ts'],
+  }),
 
   staged: staged(),
 
@@ -86,7 +88,6 @@ export default defineConfig({
 
   plugins: [
     vueRouter({
-      watch: false,
       caseSensitive: false,
       trailingSlash: 'ignore',
       routesFolder: [
